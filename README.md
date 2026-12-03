@@ -1,5 +1,11 @@
 # book-kit
 
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="book-kit — The companion-app-from-a-book pattern: chapters, key points, practices, flashcards, search and reading progress." width="100%">
+</p>
+<!-- visual:end -->
+
 [![live](https://img.shields.io/badge/live-online-22c55e)](https://drsamonline.github.io/book-kit/)
 [![test](https://github.com/drsamonline/book-kit/actions/workflows/test.yml/badge.svg)](https://github.com/drsamonline/book-kit/actions/workflows/test.yml)
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
