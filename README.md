@@ -2,7 +2,7 @@
 
 <!-- visual:start -->
 <p align="center">
-  <img src="assets/readme/card.svg" alt="book-kit — The companion-app-from-a-book pattern: chapters, key points, practices, flashcards, search and reading progress." width="100%">
+  <img src="assets/readme/card.svg" alt="book-kit: The companion-app-from-a-book pattern: chapters, key points, practices, flashcards, search and reading progress." width="100%">
 </p>
 <!-- visual:end -->
 
