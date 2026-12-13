@@ -41,7 +41,7 @@ ok("toggle un-reads", p2.isRead(0) === false && p2.percent() === 33);
 /* ------------------------------------------------------------ markdown out */
 const md = Book.markdown(b, { flashcards: true });
 ok("markdown opens with the title", md.split("\n")[0] === "# The Whispering Body");
-ok("markdown carries the author", md.includes("_Dr Sohil Momin_"));
+ok("markdown carries the author", md.includes("*Dr Sohil Momin*"));
 ok("every chapter is a heading, numbered", [0, 1, 2].every(i => md.includes("## " + (i + 1) + ". " + b.chapters[i].title)));
 ok("every key point is a list item", json.chapters.every(c => c.keyPoints.every(k => md.split("\n").indexOf("- " + k) !== -1)));
 ok("practices are emitted by default", md.includes("### Practices") && md.includes("- Check the kit"));

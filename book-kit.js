@@ -112,7 +112,8 @@
     if (b.author) meta.push(esc(b.author));
     if (b.meta && b.meta.subtitle) meta.push(esc(b.meta.subtitle));
     if (b.meta && b.meta.edition) meta.push(esc(b.meta.edition));
-    if (meta.length) out.push("_" + meta.join(" · ") + "_");
+    /* print-kit's emphasis is *...*, not _..._: an underscore prints literally. */
+    if (meta.length) out.push("*" + meta.join(" · ") + "*");
     if (opts.frontMatter && b.meta && b.meta.note) out.push(esc(b.meta.note));
 
     b.chapters.forEach(function (c, i) {
