@@ -38,5 +38,38 @@ ok("progress survives a reload", p2.isRead(0) === true && p2.percent() === 67);
 p2.toggle(0);
 ok("toggle un-reads", p2.isRead(0) === false && p2.percent() === 33);
 
+/* ------------------------------------------------------------ markdown out */
+const md = Book.markdown(b, { flashcards: true });
+ok("markdown opens with the title", md.split("\n")[0] === "# The Whispering Body");
+ok("markdown carries the author", md.includes("_Dr Sohil Momin_"));
+ok("every chapter is a heading, numbered", [0, 1, 2].every(i => md.includes("## " + (i + 1) + ". " + b.chapters[i].title)));
+ok("every key point is a list item", json.chapters.every(c => c.keyPoints.every(k => md.split("\n").indexOf("- " + k) !== -1)));
+ok("practices are emitted by default", md.includes("### Practices") && md.includes("- Check the kit"));
+ok("practices can be left out", !Book.markdown(b, { practices: false }).includes("### Practices"));
+ok("flashcards are opt-in", !Book.markdown(b).includes("## Flashcards") && md.includes("**Burns first step?** — Cool with water"));
+ok("a body is passed through as markdown", Book.markdown({ title: "T", chapters: [{ title: "C", body: "## Already a heading" }] }).includes("## Already a heading"));
+ok("bare lines become paragraphs", Book.markdown({ title: "T", chapters: [{ title: "C", body: "one\ntwo" }] }).includes("one\n\ntwo"));
+ok("a marker in a title cannot become structure", Book.markdown({ title: "T", chapters: [{ title: "A *b* _c_" }] }).includes("A \\*b\\* \\_c\\_"));
+ok("markdown is stable when run twice", Book.markdown(Book.load({ title: "T", chapters: [{ title: "C", keyPoints: ["k"] }] })) === Book.markdown(Book.load({ title: "T", chapters: [{ title: "C", keyPoints: ["k"] }] })));
+ok("a book with no chapters still renders its title", Book.markdown({ title: "Empty" }).trim() === "# Empty");
+
+/* --------------------------------------------------------------- the PDF out
+ * Needs print-kit and typst. Without them the case is SKIPPED and said so,
+ * never counted as passed. */
+const fs = require("fs"), path = require("path");
+const KIT = process.env.PRINT_KIT || path.join(__dirname, "..", "Print-kit", "print-kit.js");
+let Print = null;
+if (fs.existsSync(KIT)) Print = require(path.resolve(KIT));
+if (!Print) console.log("SKIP  a real PDF renders  — print-kit not found at " + KIT);
+else if (!Print.check().ok) console.log("SKIP  a real PDF renders  — typst not found (set PRINT_KIT_TYPST)");
+else {
+  const one = Print.render(md, { size: "a5", title: b.title, header: b.author });
+  const two = Print.render(md, { size: "a5", title: b.title, header: b.author });
+  ok("a real PDF renders", one.pdf.slice(0, 5).toString() === "%PDF-");
+  ok("the same book twice is the same bytes", Buffer.compare(one.pdf, two.pdf) === 0);
+  ok("page count comes from typst", Print.pageCount(md, { size: "a5" }) >= 1);
+  ok("a longer book is more pages", Print.pageCount(md + md + md, { size: "a5" }) > Print.pageCount(md, { size: "a5" }));
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

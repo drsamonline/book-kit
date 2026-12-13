@@ -76,7 +76,69 @@
       };
     };
 
-    return api;
+  /* ---------------------------------------------------------------- markdown
+   * A whole book as markdown, so a companion app can hand it to a PDF path
+   * (print-kit) without owning one. Deliberately total: every field the model
+   * carries is emitted, because a chapter that silently loses its practices is
+   * worse than one that refuses to print.
+   *
+   *   var md = Book.markdown(book, { frontMatter: true, practices: true });
+   */
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/\\/g, "\\\\")
+      .replace(/([`*_[\]<>])/g, "\\$1")
+      .replace(/\|/g, "\\|")
+      .replace(/\r\n?/g, "\n")
+      .trim();
+  }
+
+  /* A body is the author's text. If it already has blank lines it is taken as
+   * markdown; a run of bare lines is one paragraph each, which is what a text
+   * file pasted into a chapter means. */
+  function bodyMd(body) {
+    var t = String(body == null ? "" : body).replace(/\r\n?/g, "\n").trim();
+    if (!t) return "";
+    if (/\n\s*\n/.test(t)) return t;
+    return t.split("\n").map(function (l) { return l.trim(); }).filter(Boolean).join("\n\n");
+  }
+
+  B.markdown = function (book, opts) {
+    opts = opts || {};
+    var b = book && book.load ? book : B.load(book);
+    var out = [];
+    out.push("# " + esc(b.title));
+    var meta = [];
+    if (b.author) meta.push(esc(b.author));
+    if (b.meta && b.meta.subtitle) meta.push(esc(b.meta.subtitle));
+    if (b.meta && b.meta.edition) meta.push(esc(b.meta.edition));
+    if (meta.length) out.push("_" + meta.join(" · ") + "_");
+    if (opts.frontMatter && b.meta && b.meta.note) out.push(esc(b.meta.note));
+
+    b.chapters.forEach(function (c, i) {
+      out.push("## " + (i + 1) + ". " + esc(c.title));
+      var body = bodyMd(c.body);
+      if (body) out.push(body);
+      if (c.keyPoints.length) {
+        out.push("### Key points");
+        out.push(c.keyPoints.map(function (k) { return "- " + esc(k); }).join("\n"));
+      }
+      if (opts.practices !== false && c.practices.length) {
+        out.push("### Practices");
+        out.push(c.practices.map(function (p) { return "- " + esc(p); }).join("\n"));
+      }
+    });
+
+    if (opts.flashcards && b.flashcards.length) {
+      out.push("## Flashcards");
+      out.push(b.flashcards.map(function (f) {
+        return "- **" + esc(f.q || f.question || f.front) + "** — " + esc(f.a || f.answer || f.back);
+      }).join("\n"));
+    }
+    return out.join("\n\n") + "\n";
+  };
+
+  return api;
   };
 
   return B;

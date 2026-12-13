@@ -23,13 +23,32 @@ See `book-kit.js` for the full API and `test-node.js` for worked examples.
 - flashcards
 - search inside the book
 - reading progress + notes
+- `Book.markdown(book, opts)` — the whole book as markdown, so any PDF path can take it
 
 ## Verified
 
 ```
 node test-node.js
-16 passed, 0 failed
+32 passed, 0 failed
 ```
+
+The 4 PDF cases need print-kit and typst; without them they are **skipped and said so**, never
+counted as passed.
+
+## A print-ready PDF, offline
+
+```sh
+node tools/print-book.mjs --check                        # print-kit and typst there?
+node tools/print-book.mjs book.json -o book.pdf          # A4, one command
+node tools/print-book.mjs book.json -o book.pdf --size a5 --flashcards
+node tools/print-book.mjs book.json --typ                # the .typ source
+```
+
+[print-kit](https://github.com/drsamonline/Print-kit) lays the markdown out with typst, so the
+same book gives the same bytes on any machine. Needs `drsamonline/Print-kit` beside this repo
+(or `PRINT_KIT=/path/to/print-kit.js`) and a typst binary (`PRINT_KIT_TYPST=/path/to/typst`).
+The kit itself stays zero-dependency: `Book.markdown` is plain JavaScript and runs in the
+browser, and the CLI is the only file that touches a binary.
 
 ## Consumers
 
