@@ -29,7 +29,7 @@ See `book-kit.js` for the full API and `test-node.js` for worked examples.
 
 ```
 node test-node.js
-32 passed, 0 failed
+28 passed, 0 failed without print-kit and typst (the 4 PDF cases skip); 32 passed with both
 ```
 
 The 4 PDF cases need print-kit and typst; without them they are **skipped and said so**, never

@@ -1,0 +1,75 @@
+{
+  "$comment": "Every binary asset needs an entry. See drsamonline/gate-kit's assets gate.",
+  "assets": [
+    {
+      "path": "assets/readme/card.svg",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "drawn for this kit's README; no third-party artwork"
+    },
+    {
+      "path": "docs/assets/badge-build.svg",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "generated badge; see badge-kit"
+    },
+    {
+      "path": "docs/assets/badge-deps.svg",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "generated badge; see badge-kit"
+    },
+    {
+      "path": "docs/assets/concept.svg",
+      "source": "unverified",
+      "licence": "unverified",
+      "author": "Dr Sohil Momin",
+      "note": "an illustration in this repository's docs; provenance not recorded \u2014 the owner should confirm source and licence"
+    },
+    {
+      "path": "docs/assets/support-portrait.jpg",
+      "source": "unverified",
+      "licence": "unverified",
+      "author": "Dr Sohil Momin",
+      "note": "a photograph of the author in this repository's docs; provenance not recorded \u2014 the owner should confirm source and licence"
+    },
+    {
+      "path": "docs/assets/upi-qr.svg",
+      "source": "unverified",
+      "licence": "unverified",
+      "author": "Dr Sohil Momin",
+      "note": "a payment QR in this repository's docs; provenance not recorded \u2014 the owner should confirm source and licence"
+    },
+    {
+      "path": "docs/assets/badge-licence.svg",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "generated for this repository (badge or README card)"
+    },
+    {
+      "path": "docs/assets/badge-live.svg",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "generated for this repository (badge or README card)"
+    },
+    {
+      "path": "docs/assets/badge-offline.svg",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "generated for this repository (badge or README card)"
+    },
+    {
+      "path": "docs/assets/badge-tests.svg",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "generated for this repository (badge or README card)"
+    }
+  ]
+}
